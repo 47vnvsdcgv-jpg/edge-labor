@@ -1,0 +1,58 @@
+2026-12-27T22:11:16.838Z
+{"BTCUSDT":8999,"ETHUSDT":8999,"SOLUSDT":8999,"BNBUSDT":8999,"XRPUSDT":8999,"ADAUSDT":8999,"LTCUSDT":8999,"PAXGUSDT":8999}
+
+VOR DER PRÜFUNG: n=753 KI=-0.044 Zufall=-0.022 gekappt=-0.044 Kosten=0.037 Vorhersage=0.403
+  Markt ADAUSDT: n=114 KI=-0.077 Zufall=0.214 gekappt=-0.077 Kosten=0.029 Vorhersage=0.367
+  Markt BNBUSDT: n=89 KI=-0.000 Zufall=-0.225 gekappt=-0.000 Kosten=0.034 Vorhersage=0.420
+  Markt BTCUSDT: n=110 KI=-0.015 Zufall=0.040 gekappt=-0.015 Kosten=0.047 Vorhersage=0.375
+  Markt ETHUSDT: n=113 KI=-0.063 Zufall=-0.036 gekappt=-0.063 Kosten=0.036 Vorhersage=0.395
+  Markt LTCUSDT: n=75 KI=-0.092 Zufall=-0.191 gekappt=-0.092 Kosten=0.032 Vorhersage=0.407
+  Markt PAXGUSDT: n=40 KI=0.193 Zufall=-0.018 gekappt=0.193 Kosten=0.082 Vorhersage=0.605
+  Markt SOLUSDT: n=103 KI=-0.075 Zufall=0.489 gekappt=-0.075 Kosten=0.026 Vorhersage=0.382
+  Markt XRPUSDT: n=109 KI=-0.079 Zufall=-0.522 gekappt=-0.079 Kosten=0.033 Vorhersage=0.404
+  Signal 0: n=33 KI=-0.922 Zufall=-0.369 gekappt=-0.922 Kosten=0.043 Vorhersage=0.282
+  Signal 1: n=22 KI=0.414 Zufall=0.008 gekappt=0.414 Kosten=0.040 Vorhersage=0.270
+  Signal 10: n=222 KI=-0.106 Zufall=-0.051 gekappt=-0.106 Kosten=0.041 Vorhersage=0.381
+  Signal 11: n=60 KI=-0.374 Zufall=-0.281 gekappt=-0.374 Kosten=0.041 Vorhersage=0.629
+  Signal 2: n=27 KI=-0.147 Zufall=-0.365 gekappt=-0.147 Kosten=0.036 Vorhersage=0.321
+  Signal 3: n=7 KI=0.672 Zufall=0.460 gekappt=0.672 Kosten=0.042 Vorhersage=0.335
+  Signal 4: n=23 KI=0.005 Zufall=-0.079 gekappt=0.005 Kosten=0.038 Vorhersage=0.283
+  Signal 5: n=78 KI=-0.115 Zufall=-0.080 gekappt=-0.115 Kosten=0.038 Vorhersage=0.294
+  Signal 6: n=30 KI=-0.119 Zufall=0.171 gekappt=-0.119 Kosten=0.052 Vorhersage=0.321
+  Signal 7: n=44 KI=-0.220 Zufall=-0.352 gekappt=-0.220 Kosten=0.038 Vorhersage=0.227
+  Signal 8: n=2 KI=0.971 Zufall=-1.019 gekappt=0.971 Kosten=0.029 Vorhersage=0.176
+  Signal 9: n=205 KI=0.262 Zufall=0.246 gekappt=0.262 Kosten=0.025 Vorhersage=0.513
+  Richtung -1: n=209 KI=-0.448 Zufall=-0.165 gekappt=-0.448 Kosten=0.044 Vorhersage=0.392
+  Richtung 1: n=544 KI=0.111 Zufall=0.033 gekappt=0.111 Kosten=0.034 Vorhersage=0.407
+  Auswahl eins: n=56 KI=0.439 Zufall=0.439 gekappt=0.439 Kosten=0.026 Vorhersage=0.476
+  Auswahl mehrere: n=697 KI=-0.083 Zufall=-0.059 gekappt=-0.083 Kosten=0.037 Vorhersage=0.397
+  Schlechteste: -1.1 -1.1 -1.1 -1.1 -1.1 -1.1 -1.1 -1.1
+  Beste: 5.0 5.0 5.0 5.0 5.0 5.0 5.0 5.0
+  Unter -3 R: 0
+
+PRÜFUNG: n=221 KI=-0.320 Zufall=0.216 gekappt=-0.320 Kosten=0.042 Vorhersage=0.298
+  Markt ADAUSDT: n=26 KI=-0.871 Zufall=0.206 gekappt=-0.871 Kosten=0.025 Vorhersage=0.220
+  Markt BNBUSDT: n=30 KI=-0.216 Zufall=0.832 gekappt=-0.216 Kosten=0.033 Vorhersage=0.298
+  Markt BTCUSDT: n=23 KI=-0.493 Zufall=0.831 gekappt=-0.493 Kosten=0.036 Vorhersage=0.284
+  Markt ETHUSDT: n=17 KI=-0.082 Zufall=0.387 gekappt=-0.082 Kosten=0.023 Vorhersage=0.285
+  Markt LTCUSDT: n=18 KI=-0.690 Zufall=0.336 gekappt=-0.690 Kosten=0.024 Vorhersage=0.261
+  Markt PAXGUSDT: n=48 KI=0.163 Zufall=0.116 gekappt=0.163 Kosten=0.087 Vorhersage=0.431
+  Markt SOLUSDT: n=17 KI=-0.438 Zufall=-0.351 gekappt=-0.438 Kosten=0.026 Vorhersage=0.243
+  Markt XRPUSDT: n=42 KI=-0.401 Zufall=-0.331 gekappt=-0.401 Kosten=0.032 Vorhersage=0.244
+  Signal 0: n=10 KI=0.499 Zufall=-0.288 gekappt=0.499 Kosten=0.101 Vorhersage=0.331
+  Signal 1: n=8 KI=0.412 Zufall=0.978 gekappt=0.412 Kosten=0.088 Vorhersage=0.488
+  Signal 10: n=25 KI=-0.350 Zufall=1.417 gekappt=-0.350 Kosten=0.050 Vorhersage=0.248
+  Signal 11: n=9 KI=-1.053 Zufall=-0.771 gekappt=-1.053 Kosten=0.053 Vorhersage=0.435
+  Signal 3: n=2 KI=-1.048 Zufall=-1.048 gekappt=-1.048 Kosten=0.048 Vorhersage=0.286
+  Signal 4: n=1 KI=-1.040 Zufall=-1.040 gekappt=-1.040 Kosten=0.040 Vorhersage=0.164
+  Signal 5: n=33 KI=-0.693 Zufall=-0.065 gekappt=-0.693 Kosten=0.057 Vorhersage=0.324
+  Signal 6: n=1 KI=-1.160 Zufall=-1.160 gekappt=-1.160 Kosten=0.160 Vorhersage=0.407
+  Signal 7: n=21 KI=-0.459 Zufall=0.689 gekappt=-0.459 Kosten=0.030 Vorhersage=0.184
+  Signal 9: n=111 KI=-0.216 Zufall=0.057 gekappt=-0.216 Kosten=0.027 Vorhersage=0.296
+  Richtung -1: n=55 KI=-0.101 Zufall=0.232 gekappt=-0.101 Kosten=0.047 Vorhersage=0.270
+  Richtung 1: n=166 KI=-0.393 Zufall=0.211 gekappt=-0.393 Kosten=0.040 Vorhersage=0.307
+  Auswahl eins: n=38 KI=-0.087 Zufall=-0.087 gekappt=-0.087 Kosten=0.035 Vorhersage=0.271
+  Auswahl mehrere: n=183 KI=-0.368 Zufall=0.279 gekappt=-0.368 Kosten=0.043 Vorhersage=0.304
+  Schlechteste: -1.2 -1.2 -1.2 -1.2 -1.1 -1.1 -1.1 -1.1
+  Beste: 5.0 5.0 5.0 5.0 5.0 5.0 5.0 5.0
+  Unter -3 R: 0
