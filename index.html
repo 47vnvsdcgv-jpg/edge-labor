@@ -631,9 +631,9 @@ function learn(k,a){if(a.n<25)return;const N=M.niche??={},q=niche(k),o=N[q];if(!
 function pooled(a,m,sum,ss){const G=addons().pool&&M.glob?.[a];if(!G||!G[0])return RS.nig(m,sum,ss);const u=Math.min(15,G[0]);return RS.nig(m+u,sum+u*G[1]/G[0],(ss??m*2.25)+u*G[2]/G[0])}
 function mayTrade(M,ctx,k,real){const a=M.mem[ctx]?.[String(k)];if(!a||a[0]<50)return false;const m=a[1]/a[0],sd=Math.sqrt(a[2]!=null?Math.max(.25,a[2]/a[0]-m*m):2.25);if(m-1.64*sd/Math.sqrt(a[0])<=0)return false;
 return(M.school||[]).some(q=>String(q)===String(k))&&!!M.lessons?.real===!!real||M.bestGenome.some(g=>String(g.k)===String(k)&&!!g.real===!!real&&g.status==="TENTATIVE"&&g.n>=30&&g.delta>0&&g.stress>0&&g.audit?.n>=10&&g.audit.ev>0)}
-const BN=21;
+const BN=23;
 function bfeat(G,i,k,d=G.S[k[0]][i]){const P=G.P,sm=k[3]??[1.5,2,3,2][k[2]]??2,cost=EXEC.costR(P.C[i],sm*P.atr[i],1,P.atr[i])/G.v,x=Array(BN).fill(0);
-x[0]=1;x[1]=Math.min(1,cost||0);x[2]=(P.adx[i]||0)/50-.5;x[3]=Math.max(-1,Math.min(1,(P.atr[i]/P.am[i]||1)-1));x[4]=Math.max(-1,Math.min(1,d*(P.C[i]-P.s200[i])/P.atr[i]/10||0));x[5]=d;x[6]=x[2]*x[4];x[7]=((k[4]??[2,3,3,3][k[2]]??3)-3)/2;x[8]=(sm-2)/2;x[9+Math.min(8,k[0])]=1;return x}
+x[0]=1;x[1]=Math.min(1,cost||0);x[2]=(P.adx[i]||0)/50-.5;x[3]=Math.max(-1,Math.min(1,(P.atr[i]/P.am[i]||1)-1));x[4]=Math.max(-1,Math.min(1,d*(P.C[i]-P.s200[i])/P.atr[i]/10||0));x[5]=d;x[6]=x[2]*x[4];x[7]=((k[4]??[2,3,3,3][k[2]]??3)-3)/2;x[8]=(sm-2)/2;x[9+Math.min(8,k[0])]=1;x[21]=Math.max(-1,Math.min(1,d*(P.C[i]-P.C[i-1])/P.atr[i]||0));x[22]=Math.max(-1,Math.min(1,d*(P.C[i]-P.C[i-6])/P.atr[i]/2.5||0));return x}
 const bnew=(L=.9995)=>({L,n:0,pf:0,rec:[],w:Array.from({length:BN},(_,j)=>j===1?-1:0),P:Array.from({length:BN},(_,a)=>Array.from({length:BN},(_,b)=>a===b?1:0))});
 const bpred=(B,x)=>x.reduce((a,v,j)=>a+v*B.w[j],0);
 function blearn(B,x,r){const L=B.L??.9995,Px=B.P.map(row=>row.reduce((a,v,j)=>a+v*x[j],0)),den=L*4+x.reduce((a,v,j)=>a+v*Px[j],0),e=Math.max(-3,Math.min(5,r))-bpred(B,x);let tr=0;
@@ -1352,26 +1352,29 @@ out.replaceChildren(el("h3",`Reifestufe ${stage} von 4`));
 if(ex)out.append(el("b",`Prüfung (Lauf ${R.runs}${R.runs>1?", nicht mehr frisch":""}): ${passed(ex)?"bestanden":"nicht bestanden"}`),...lines(ex));
 if(fw)out.append(el("b",`Vorwärtstest seit ${new Date(R.frozen.t).toLocaleDateString("de-DE")}: ${Math.round(fw.days)} Tage`),...lines(fw))}
 function ready(){const n=Object.entries(data).map(([k,v])=>`${k}: ${v.length}`);info.textContent=n.length?"Geladen (Kerzen) · "+n.join(" · "):"Noch keine echten Kurse geladen."}
-async function train(){const ev=events();if(!ev.length)return void(info.textContent="Zu wenig Daten: mindestens 600 Kerzen je Markt, besser 5.000.");const R=S(),t0=ev[0].t,t1=ev[ev.length-1].t,B=window.ki.bnew(.9999);
-R.exam=judge(walk(ev,B,t0+.7*(t1-t0),seeded(7)));R.runs++;
-if(!R.frozen){R.frozen={t:t1,B,markets:Object.keys(data)};delete R.fwd}else{const F=structuredClone(R.frozen.B),last=settled(data),w=walk(ev.filter(e=>e.t>R.frozen.t&&e.t<=last[e.m]),F,R.frozen.t+1,seeded(7));R.fwd=judge(w);R.fwd.days=Math.max(0,(Math.min(...Object.values(last))-R.frozen.t)/DAY)}
+async function train(){const ev=events();if(!ev.length)return void(info.textContent="Zu wenig Daten: mindestens 600 Kerzen je Markt, besser 5.000.");let R=S();
+if(R.cfg!==3)R={cfg:3,runs:R.runs||0,before:R.exam};
+if(!R.frozen){const t0=ev[0].t,t1=ev[ev.length-1].t,B=window.ki.bnew(.9999);R.exam=judge(walk(ev,B,t0+.7*(t1-t0),seeded(7)));R.runs++;R.frozen={t:t1,B,markets:Object.keys(data)}}
+else{if(R.frozen.markets.some(m=>!data[m]))throw Error("Es fehlen Märkte der ersten Prüfung. Bitte dieselben laden.");const d=Object.fromEntries(R.frozen.markets.map(m=>[m,data[m]])),last=settled(d),w=walk(ev.filter(e=>d[e.m]&&e.t>R.frozen.t&&e.t<=last[e.m]),structuredClone(R.frozen.B),R.frozen.t+1,seeded(7));R.fwd=judge(w);R.fwd.days=Math.max(0,(Math.min(...Object.values(last))-R.frozen.t)/DAY)}
 save("el_real_v1",R);show()}
 const go=(t,f,c)=>{const b=el("button",t,c);b.onclick=async()=>{b.disabled=true;info.textContent="Arbeite …";await new Promise(r=>setTimeout(r,50));try{await f()}catch(e){info.textContent="Nicht möglich: "+e.message}b.disabled=false};return b};
 const file=el("input");file.type="file";file.multiple=true;file.accept=".csv,.txt";file.onchange=async()=>{for(const f of file.files){const d=rows(await f.text());if(d.length)data[f.name.replace(/\.\w+$/,"").slice(0,30)]=d}ready()};
-async function binance(){for(const s of["BTCUSDT","ETHUSDT","SOLUSDT","PAXGUSDT"]){let end=Date.now(),all=[];for(let p=0;p<5;p++){const k=await(await fetch(`https://data-api.binance.vision/api/v3/klines?symbol=${s}&interval=4h&limit=1000&endTime=${end}`)).json();if(!k.length)break;all=k.concat(all);end=k[0][0]-1}data[s]=all.filter(k=>k[6]<Date.now()).map(k=>({t:k[0],o:+k[1],h:+k[2],l:+k[3],c:+k[4]}))}ready()}
+async function binance(){for(const s of["BTCUSDT","ETHUSDT","SOLUSDT","BNBUSDT","XRPUSDT","ADAUSDT","LTCUSDT","PAXGUSDT"]){let end=Date.now(),all=[];for(let p=0;p<9;p++){const k=await(await fetch(`https://data-api.binance.vision/api/v3/klines?symbol=${s}&interval=4h&limit=1000&endTime=${end}`)).json();if(!k.length)break;all=k.concat(all);end=k[0][0]-1}data[s]=all.filter(k=>k[6]<Date.now()).map(k=>({t:k[0],o:+k[1],h:+k[2],l:+k[3],c:+k[4]}))}ready()}
 const lab=el("label","TradingView- oder andere Kurs-CSVs (mehrere möglich)");lab.append(file);
 box.append(el("h3","Trainingsplatz: echte Kurse"),lab,go("Binance-Kurse laden",binance),go("Trainieren und prüfen",async()=>{await train();ready()},"go"),info,out);
-$("KI-Trader").prepend(box);ready();show();window.ki.real={rows,walk,judge,passed,settled};
+$("KI-Trader").prepend(box);setTimeout(()=>$("KI-Trader").prepend(box),1700);ready();show();window.ki.real={rows,walk,judge,passed,settled,auto:async()=>{await binance();if(!Object.keys(data).length)throw Error("keine Kurse");await train();return{R:S(),n:Object.fromEntries(Object.entries(data).map(([k,v])=>[k,v.length]))}}};
+async function sync(){const h=location.hostname;if(!h.endsWith(".github.io"))return;try{const r=await fetch(`https://raw.githubusercontent.com/${h.split(".")[0]}/${location.pathname.split("/")[1]}/main/training/stand.json?${Date.now()}`);if(!r.ok){srv.textContent="Server-Training: noch kein Stand vorhanden.";return}const x=await r.json();if(x.state){server=x;save("el_real_v1",x.state);show();paint()}srv.textContent=`Server-Training zuletzt: ${new Date(x.at).toLocaleString("de-DE")} · ${x.error?"Fehler: "+x.error:"erfolgreich"}`}catch(e){srv.textContent="Server-Stand nicht lesbar."}}
 const plan=el("div",null,"box"),list=el("div"),msg=el("p",null,"m");
 const stored=()=>{try{localStorage.setItem("el_probe","1");return/^https?:/.test(location.protocol)&&localStorage.getItem("el_probe")==="1"}catch(e){return false}};
 let net=null;
+let server=null;const srv=el("p",null,"status");
 function paint(){const R=S(),ex=R.exam&&passed(R.exam),fw=R.fwd&&passed(R.fwd)&&R.fwd.days>=90;
-const steps=[["Eigene Internetadresse (Netz und dauerhafter Speicher)",stored()&&net===true],["Echte Kurse laden",!!R.exam||Object.keys(data).length>0],["Prüfung auf ungesehener Zeit bestehen",ex],["90 Tage und 100 Trades Vorwärtstest bestehen",fw],["Dauerläufer auf einem Server, weiter ohne Geld",false],["Kleinstes echtes Geld, du gibst jede Order frei",false],["Automatik mit Not-Aus und Verlustgrenze",false]];
+const steps=[["Eigene Internetadresse (Netz und dauerhafter Speicher)",stored()&&net===true],["Echte Kurse laden",!!R.exam||Object.keys(data).length>0],["Prüfung auf ungesehener Zeit bestehen",ex],["90 Tage und 100 Trades Vorwärtstest bestehen",fw],["Dauerläufer auf einem Server, weiter ohne Geld",!!server],["Kleinstes echtes Geld, du gibst jede Order frei",false],["Automatik mit Not-Aus und Verlustgrenze",false]];
 const next=steps.findIndex(x=>!x[1]);list.replaceChildren(...steps.map(([t,ok],i)=>el("div",`${ok?"✓":i===next?"▶":"○"} ${i+1}. ${t}`,i===next?"status":"m")))}
 const check=go("Startklar prüfen",async()=>{try{net=(await fetch("https://data-api.binance.vision/api/v3/ping")).ok}catch(e){net=false}msg.textContent=`Internet: ${net?"ja":"nein"} · Dauerhafter Speicher mit eigener Adresse: ${stored()?"ja":"nein"}`;paint()},"go");
 const save_=go("Fortschritt sichern",async()=>{const a=el("a");a.href=URL.createObjectURL(new Blob([JSON.stringify({el_real_v1:S()})],{type:"application/json"}));a.download="ki-trader-sicherung.json";a.click();msg.textContent="Sicherung erstellt. Bewahre die Datei auf."});
-const pick=el("input");pick.type="file";pick.accept=".json";pick.onchange=async()=>{try{const x=JSON.parse(await pick.files[0].text()).el_real_v1;if(!x||!x.frozen||x.frozen.B.w.length!==21)throw 0;save("el_real_v1",x);show();paint();msg.textContent="Fortschritt geladen."}catch(e){msg.textContent="Diese Datei ist keine gültige Sicherung."}};
-const l2=el("label","Sicherung laden");l2.append(pick);plan.append(el("h3","Dein Fahrplan zum eigenen KI-Trader"),list,check,save_,l2,msg);$("KI-Trader").prepend(plan);setTimeout(()=>$("KI-Trader").prepend(plan),1800);paint();setInterval(paint,2000);
+const pick=el("input");pick.type="file";pick.accept=".json";pick.onchange=async()=>{try{const x=JSON.parse(await pick.files[0].text()).el_real_v1;if(!x||!x.frozen||x.frozen.B.w.length!==23)throw 0;save("el_real_v1",x);show();paint();msg.textContent="Fortschritt geladen."}catch(e){msg.textContent="Diese Datei ist keine gültige Sicherung."}};
+const l2=el("label","Sicherung laden");l2.append(pick);plan.append(el("h3","Dein Fahrplan zum eigenen KI-Trader"),list,srv,check,save_,l2,msg);$("KI-Trader").prepend(plan);setTimeout(()=>$("KI-Trader").prepend(plan),1800);paint();setInterval(paint,2000);setTimeout(sync,2500);
 })();
 </script>
 </body></html>
