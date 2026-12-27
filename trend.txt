@@ -1,0 +1,27 @@
+Stand 2026-12-27T22:19:36.350Z
+
+GANZE VERGANGENHEIT
+Mischung: gesamt 2018.8 %, pro Jahr 39.8 %, Sharpe 1.05, größter Verlust 51.6 %
+Nur halten: gesamt 1199.2 %, pro Jahr 32.5 %, Sharpe 0.76, größter Verlust 79.7 %
+bestanden
+
+LETZTE 2 JAHRE
+Mischung: gesamt -20.8 %, pro Jahr -11.0 %, Sharpe -0.31, größter Verlust 28.3 %
+Nur halten: gesamt -56.8 %, pro Jahr -34.3 %, Sharpe -0.40, größter Verlust 72.9 %
+nicht bestanden
+
+PRÜFUNG VERGANGENHEIT: NICHT BESTANDEN
+
+VORWÄRTSTEST seit 28.12.2026 (0 Tage)
+
+NUR ZUM VERGLEICH (zählt nicht für die Prüfung)
+Trend 30/90: gesamt 3261.5 %, pro Jahr 47.0 %, Sharpe 1.14, größter Verlust 43.4 %
+Trend 30/90, letzte 2 Jahre: gesamt -19.5 %, pro Jahr -10.3 %, Sharpe -0.22, größter Verlust 38.4 %
+Ausbruch: gesamt 1497.0 %, pro Jahr 35.5 %, Sharpe 1.00, größter Verlust 56.9 %
+Ausbruch, letzte 2 Jahre: gesamt -21.7 %, pro Jahr -11.5 %, Sharpe -0.49, größter Verlust 32.0 %
+Durchschnitt 100: gesamt 1413.5 %, pro Jahr 34.7 %, Sharpe 0.91, größter Verlust 61.1 %
+Durchschnitt 100, letzte 2 Jahre: gesamt -23.6 %, pro Jahr -12.6 %, Sharpe -0.25, größter Verlust 34.7 %
+KI-Auswahl: gesamt 3238.1 %, pro Jahr 46.9 %, Sharpe 1.14, größter Verlust 46.2 %
+KI-Auswahl, letzte 2 Jahre: gesamt -6.1 %, pro Jahr -3.1 %, Sharpe 0.03, größter Verlust 33.0 %
+
+Signal heute (Anteil investiert): BTC 0.0 %, ETH 0.0 %, SOL 0.0 %, BNB 0.0 %, XRP 0.0 %, ADA 0.0 %, LTC 0.0 %
