@@ -1,4 +1,4 @@
-Stand 2027-01-01T01:36:56.769Z
+Stand 2027-01-02T01:28:00.613Z
 
 GANZE VERGANGENHEIT
 Mischung: gesamt 2018.4 %, pro Jahr 39.8 %, Sharpe 1.05, größter Verlust 51.6 %
@@ -12,9 +12,9 @@ nicht bestanden
 
 PRÜFUNG VERGANGENHEIT: NICHT BESTANDEN
 
-VORWÄRTSTEST seit 28.12.2026 (4 Tage)
-Mischung: gesamt -0.0 %, pro Jahr -0.3 %, Sharpe -11.03, größter Verlust 0.0 %
-Nur halten: gesamt -1.2 %, pro Jahr -67.6 %, Sharpe -3.54, größter Verlust 2.7 %
+VORWÄRTSTEST seit 28.12.2026 (5 Tage)
+Mischung: gesamt -0.0 %, pro Jahr -0.3 %, Sharpe -9.55, größter Verlust 0.0 %
+Nur halten: gesamt -3.6 %, pro Jahr -93.3 %, Sharpe -8.31, größter Verlust 3.6 %
 
 NUR ZUM VERGLEICH (zählt nicht für die Prüfung)
 Trend 30/90: gesamt 3259.6 %, pro Jahr 47.0 %, Sharpe 1.14, größter Verlust 43.4 %
